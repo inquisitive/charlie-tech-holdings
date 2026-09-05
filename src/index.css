@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --px: 0; /* pointer parallax X, set by usePointerParallax */
+    --py: 0; /* pointer parallax Y */
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-space text-ivory font-grotesk antialiased;
+    margin: 0;
+    overflow-x: hidden;
+    /* base field wash — a faint teal glow low, deep space everywhere else */
+    background-image:
+      radial-gradient(120% 80% at 50% 120%, rgba(96, 115, 122, 0.16), transparent 60%),
+      radial-gradient(90% 60% at 50% -10%, rgba(96, 115, 122, 0.08), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgba(216, 33, 42, 0.85);
+    color: #faf5e8;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d8212a;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Reusable components / textures — all self-generated, no external assets
+   ------------------------------------------------------------------------- */
+@layer components {
+  /* Fine film grain, laid over dark fields for tactility */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Concentric orbital arcs — a sense of space without literal starfields */
+  .orbital-field {
+    background-image:
+      radial-gradient(circle at 50% 50%, transparent 0 27%, rgba(201, 205, 208, 0.05) 27% 27.15%, transparent 27.15%),
+      radial-gradient(circle at 50% 50%, transparent 0 39%, rgba(201, 205, 208, 0.045) 39% 39.12%, transparent 39.12%),
+      radial-gradient(circle at 50% 50%, transparent 0 54%, rgba(201, 205, 208, 0.04) 54% 54.1%, transparent 54.1%),
+      radial-gradient(circle at 50% 50%, transparent 0 72%, rgba(96, 115, 122, 0.05) 72% 72.09%, transparent 72.09%);
+  }
+
+  /* A single hairline orbit ring, used as a close-foreground accent */
+  .orbit-hairline {
+    border: 1px solid rgba(201, 205, 208, 0.16);
+    border-radius: 9999px;
+  }
+
+  /* Restrained red/white chequer rhythm — a motif, never a full dial scale */
+  .chequer-strip {
+    background-image:
+      linear-gradient(90deg, #d8212a 50%, #e5e2d7 50%);
+    background-size: 14px 100%;
+    background-repeat: repeat-x;
+  }
+
+  /* Brushed-steel sheen for small surfaces */
+  .brushed-steel {
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(201, 205, 208, 0.0) 0px,
+        rgba(201, 205, 208, 0.10) 1px,
+        rgba(201, 205, 208, 0.0) 2px,
+        rgba(201, 205, 208, 0.0) 4px
+      ),
+      linear-gradient(180deg, rgba(201, 205, 208, 0.18), rgba(96, 115, 122, 0.10));
+  }
+
+  .paper-card {
+    background:
+      linear-gradient(180deg, #faf5e8 0%, #eee7d4 100%);
+    color: #090b10;
+  }
+
+  .hairline {
+    border-color: rgba(229, 226, 215, 0.16);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Optical size cue for large Fraunces display type */
+  .display-tight {
+    font-variation-settings: "opsz" 144;
+    letter-spacing: -0.01em;
+    line-height: 0.98;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Reduced motion: neutralise any residual CSS animation/scroll behaviour.
+   Component logic already branches on motionOff; this is the belt-and-braces.
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
