@@ -16,3 +16,9 @@ filenames. The site references them by path and will show them automatically
 Keep the originals unedited. Do not add any other Tintin/Omega/NASA artwork,
 logos, comic scans or stock photography — the design uses only these two
 photographs plus self-generated CSS/Canvas textures.
+
+  3. wechat-qr.png
+     The WeChat contact QR code shown in the Inquiries block of the
+     Partnerships section. Export the QR at 512x512 or larger, black on
+     white, no added border — the site frames it on an ivory card.
+     Until it is present, a dashed placeholder tile stands in.

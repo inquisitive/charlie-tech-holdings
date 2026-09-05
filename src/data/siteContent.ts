@@ -54,6 +54,8 @@ export interface SiteContent {
     email: string;
     addressLabel: string;
     address: string;
+    wechatLabel: string;
+    wechatHint: string;
   };
   footer: { tagline: string; rights: string };
 }
@@ -98,7 +100,7 @@ const en: SiteContent = {
         title: "Charlie Legal",
         focus: "Vertical Domain Intelligence",
         capability:
-          "Precision contract synthesis, regulatory risk modeling, and zero-trust private document intelligence.",
+          "Contract synthesis, regulatory risk modeling, and zero-trust document intelligence.",
       },
       {
         tag: "02",
@@ -158,7 +160,7 @@ const en: SiteContent = {
       {
         name: "Charlie Legal",
         domain: "charlie-legal.com",
-        body: "Operating at the highest standard of institutional compliance, Charlie Legal transforms high-stakes legal operations into structured, automated workflows for corporate counsel, global law firms, and multi-jurisdictional enterprises — precision contract synthesis, real-time regulatory mapping, and private document intelligence under strict zero-trust security.",
+        body: "Private legal intelligence for corporate counsel, global law firms, and multi-jurisdictional enterprises — contract synthesis, real-time regulatory mapping, and document intelligence under zero-trust security.",
       },
       {
         name: "Charlie Compute & Tokenized Assets",
@@ -179,6 +181,8 @@ const en: SiteContent = {
     email: EMAIL,
     addressLabel: "Office",
     address: ADDRESS,
+    wechatLabel: "WeChat",
+    wechatHint: "Scan to connect",
   },
   footer: {
     tagline: "Architecting next-generation AI ecosystems.",
@@ -222,7 +226,7 @@ const zh: SiteContent = {
         tag: "01",
         title: "查理法律",
         focus: "垂直领域智能",
-        capability: "精准合同合成、监管风险建模，以及零信任私有文档智能。",
+        capability: "合同合成、监管风险建模与零信任文档智能。",
       },
       {
         tag: "02",
@@ -271,7 +275,7 @@ const zh: SiteContent = {
       {
         name: "查理法律",
         domain: "charlie-legal.com",
-        body: "以最高的机构合规标准运作，查理法律将高风险的法律事务转化为结构化、自动化的工作流，服务于企业法务、全球律所与跨法域企业——在严格的零信任安全下，提供精准合同合成、实时监管映射与私有文档智能。",
+        body: "服务企业法务、全球律所与跨法域企业的私有法律智能——零信任安全下的合同合成、实时监管映射与文档智能。",
       },
       {
         name: "查理算力与通证资产",
@@ -292,6 +296,8 @@ const zh: SiteContent = {
     email: EMAIL,
     addressLabel: "办公地址",
     address: ADDRESS,
+    wechatLabel: "微信",
+    wechatHint: "扫码添加",
   },
   footer: { tagline: "构建新一代人工智能生态。", rights: "查理科技控股 · 新加坡" },
 };

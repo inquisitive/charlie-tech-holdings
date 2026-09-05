@@ -29,7 +29,16 @@ export function Entities() {
                 </span>
                 <h3 className="mt-3 font-display text-2xl font-medium text-ivory">{e.name}</h3>
                 {e.domain && (
-                  <p className="mt-2 font-grotesk text-[13px] tracking-wide2 text-rocket">{e.domain}</p>
+                  <p className="mt-2">
+                    <a
+                      href={`https://${e.domain}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-grotesk text-[13px] tracking-wide2 text-rocket underline-offset-4 hover:underline"
+                    >
+                      {e.domain}
+                    </a>
+                  </p>
                 )}
               </dt>
               <dd className="max-w-reading font-grotesk text-[15px] leading-relaxed text-ivory/70">{e.body}</dd>

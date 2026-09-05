@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { useContent } from "@/lib/lang-context";
 import { SectionLabel } from "./ui/SectionLabel";
 
 /** Closing call-to-action — enquiry email + office address. */
 export function Contact() {
   const { contact } = useContent();
+  const [qrMissing, setQrMissing] = useState(false);
   return (
     <section
       id="contact"
@@ -45,6 +47,37 @@ export function Contact() {
             >
               {contact.email}
             </a>
+
+            {/* WeChat — QR sits on an ivory card so scanners get the contrast they need. */}
+            <div className="mt-8">
+              <p className="font-grotesk text-[11px] uppercase tracking-wide2 text-ivory/40">
+                {contact.wechatLabel}
+              </p>
+              {qrMissing ? (
+                // Placeholder so the layout never breaks before the PNG is dropped in.
+                <div
+                  aria-hidden
+                  className="mt-3 grid h-[152px] w-[152px] place-items-center rounded-[6px] border border-dashed border-ivory/25 font-grotesk text-[11px] uppercase tracking-wide2 text-ivory/30"
+                >
+                  {contact.wechatLabel}
+                </div>
+              ) : (
+                <div className="mt-3 inline-block rounded-[6px] bg-ivory p-2.5 shadow-paper">
+                  <img
+                    src="/images/wechat-qr.png"
+                    alt={`${contact.wechatLabel} QR code — ${contact.wechatHint}`}
+                    width={132}
+                    height={132}
+                    loading="lazy"
+                    onError={() => setQrMissing(true)}
+                    className="block h-[132px] w-[132px]"
+                  />
+                </div>
+              )}
+              <p className="mt-2 font-grotesk text-[12px] tracking-wide2 text-ivory/50">
+                {contact.wechatHint}
+              </p>
+            </div>
           </div>
           <div>
             <p className="font-grotesk text-[11px] uppercase tracking-wide2 text-ivory/40">{contact.addressLabel}</p>
