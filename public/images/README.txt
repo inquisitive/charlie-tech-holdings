@@ -19,6 +19,8 @@ photographs plus self-generated CSS/Canvas textures.
 
   3. wechat-qr.png
      The WeChat contact QR code shown in the Inquiries block of the
-     Partnerships section. Export the QR at 512x512 or larger, black on
-     white, no added border — the site frames it on an ivory card.
-     Until it is present, a dashed placeholder tile stands in.
+     Partnerships section. The current file is a dark-mode export (white
+     modules on a black quiet zone) and is framed on black with a hairline
+     border to suit it. If you ever swap in a standard black-on-white QR,
+     change that frame in Contact.tsx to a light card so it still reads.
+     Until the file is present, a dashed placeholder tile stands in.

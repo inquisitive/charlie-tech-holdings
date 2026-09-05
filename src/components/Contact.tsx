@@ -48,7 +48,9 @@ export function Contact() {
               {contact.email}
             </a>
 
-            {/* WeChat — QR sits on an ivory card so scanners get the contrast they need. */}
+            {/* WeChat — the supplied QR is a dark-mode export (white modules on a
+                black quiet zone), so it sits directly on the section background
+                with a hairline frame rather than on an ivory card. */}
             <div className="mt-8">
               <p className="font-grotesk text-[11px] uppercase tracking-wide2 text-ivory/40">
                 {contact.wechatLabel}
@@ -62,15 +64,15 @@ export function Contact() {
                   {contact.wechatLabel}
                 </div>
               ) : (
-                <div className="mt-3 inline-block rounded-[6px] bg-ivory p-2.5 shadow-paper">
+                <div className="mt-3 inline-block rounded-[6px] border border-ivory/10 bg-black p-2">
                   <img
                     src="/images/wechat-qr.png"
                     alt={`${contact.wechatLabel} QR code — ${contact.wechatHint}`}
-                    width={132}
-                    height={132}
+                    width={512}
+                    height={502}
                     loading="lazy"
                     onError={() => setQrMissing(true)}
-                    className="block h-[132px] w-[132px]"
+                    className="block h-auto w-40"
                   />
                 </div>
               )}
