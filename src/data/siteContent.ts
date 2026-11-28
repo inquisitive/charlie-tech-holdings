@@ -23,13 +23,15 @@ export interface Labelled {
 export interface SiteContent {
   brand: { word: string; descriptor: string };
   toggleLabel: string;
-  nav: { what: string; standard: string; projects: string; contact: string };
+  nav: { what: string; standard: string; projects: string; work: string; contact: string };
   hero: {
     label: string;
     headline: string;
     sub: string;
     meta: string;
+    imageCaption: string;
   };
+  marquee: string[];
   what: {
     label: string;
     heading: string;
@@ -57,6 +59,13 @@ export interface SiteContent {
     items: Project[];
     visit: string;
   };
+  work: {
+    label: string;
+    heading: string;
+    intro: string;
+    clients: { name: string; sector: string }[];
+    bandCaption: string;
+  };
   contact: {
     label: string;
     heading: string;
@@ -75,13 +84,31 @@ const ADDRESS = "328 N Bridge Rd, #02-20 Raffles Hotel Arcade, Singapore 188719"
 const en: SiteContent = {
   brand: { word: "CHARLIE", descriptor: "TECH HOLDINGS" },
   toggleLabel: "中文",
-  nav: { what: "What we do", standard: "The standard", projects: "Projects", contact: "Contact" },
+  nav: {
+    what: "What we do",
+    standard: "The standard",
+    projects: "Projects",
+    work: "Work",
+    contact: "Contact",
+  },
   hero: {
     label: "01 / The idea",
     headline: "Make intelligence useful to people.",
     sub: "Charlie Tech Holdings is the AI transformation and products group for industry leaders. We combine sector knowledge with applied intelligence, so the technology fits the work rather than the other way around.",
     meta: "Singapore / Est. 2026 / Industry expertise. Applied intelligence.",
+    imageCaption: "Pale concrete, graphite and one orange plane.",
   },
+  marquee: [
+    "AI transformation",
+    "Industry products",
+    "Charlie Legal",
+    "Charlie Humanoids",
+    "Charlie GEO",
+    "Diageo",
+    "Meiban",
+    "Gusto Collective",
+    "Singapore",
+  ],
   what: {
     label: "02 / What we do",
     heading: "One group. Two ways to create value.",
@@ -171,8 +198,20 @@ const en: SiteContent = {
     ],
     visit: "Visit",
   },
+  work: {
+    label: "05 / Work",
+    heading: "In the room with leaders.",
+    intro:
+      "A selection of businesses the group has worked with across transformation, advisory and delivery.",
+    clients: [
+      { name: "Diageo", sector: "Spirits & beverages" },
+      { name: "Meiban", sector: "Precision manufacturing" },
+      { name: "Gusto Collective", sector: "Brand technology" },
+    ],
+    bandCaption: "Quiet architecture. Honest materials. One accent.",
+  },
   contact: {
-    label: "05 / Contact",
+    label: "06 / Contact",
     heading: "Talk to us.",
     body: "If you lead your category and are weighing what AI should do for your business, we would like to hear from you.",
     emailLabel: "Email",
@@ -189,13 +228,25 @@ const en: SiteContent = {
 const zh: SiteContent = {
   brand: { word: "CHARLIE", descriptor: "TECH HOLDINGS" },
   toggleLabel: "EN",
-  nav: { what: "业务", standard: "合作标准", projects: "项目", contact: "联系" },
+  nav: { what: "业务", standard: "合作标准", projects: "项目", work: "客户", contact: "联系" },
   hero: {
     label: "01 / 理念",
     headline: "让智能真正为人所用。",
     sub: "查理科技控股是服务行业领导者的 AI 转型与产品集团。我们将行业知识与应用智能相结合——让技术适应业务，而不是让业务迁就技术。",
     meta: "新加坡 / 成立于 2026 / 行业专长 · 应用智能",
+    imageCaption: "浅色混凝土、石墨灰，与一面橙色墙。",
   },
+  marquee: [
+    "AI 转型",
+    "行业产品",
+    "Charlie Legal",
+    "Charlie Humanoids",
+    "Charlie GEO",
+    "Diageo",
+    "Meiban",
+    "Gusto Collective",
+    "新加坡",
+  ],
   what: {
     label: "02 / 业务",
     heading: "一个集团，两种创造价值的方式。",
@@ -270,8 +321,19 @@ const zh: SiteContent = {
     ],
     visit: "访问",
   },
+  work: {
+    label: "05 / 客户",
+    heading: "与领导者同席。",
+    intro: "集团在转型、咨询与交付中合作过的部分企业。",
+    clients: [
+      { name: "Diageo", sector: "烈酒与饮品" },
+      { name: "Meiban", sector: "精密制造" },
+      { name: "Gusto Collective", sector: "品牌科技" },
+    ],
+    bandCaption: "安静的建筑。诚实的材料。一处点睛。",
+  },
   contact: {
-    label: "05 / 联系",
+    label: "06 / 联系",
     heading: "与我们对话。",
     body: "如果您是行业中的领导者，正在思考 AI 能为业务带来什么，欢迎与我们联系。",
     emailLabel: "邮箱",

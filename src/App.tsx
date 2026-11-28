@@ -5,6 +5,7 @@ import { LangProvider, useContent, useLang } from "@/lib/lang-context";
  * Charlie Tech Holdings — corporate site.
  * Corporate Identity Edition 03: white is a material, square not soft,
  * one orange element per view, quiet structure, no theatre.
+ * Motion is structural — things rise, rules draw, imagery drifts slightly.
  * ------------------------------------------------------------------------- */
 
 /** Scroll-reveal: adds .in when the element enters the viewport. */
@@ -32,6 +33,34 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
       {children}
     </div>
   );
+}
+
+/** Gentle vertical drift on scroll for imagery. Respects reduced motion. */
+function useParallax(strength = 0.06) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const img = el.querySelector("img");
+    if (!img) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const mid = r.top + r.height / 2 - window.innerHeight / 2;
+        (img as HTMLElement).style.transform = `translateY(${(-mid * strength).toFixed(1)}px) scale(1.12)`;
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [strength]);
+  return ref;
 }
 
 /** The lockup: Inter Tight 700 wordmark over DM Mono descriptor (section 03). */
@@ -64,6 +93,7 @@ function Nav() {
     { href: "#what", label: c.nav.what },
     { href: "#standard", label: c.nav.standard },
     { href: "#projects", label: c.nav.projects },
+    { href: "#work", label: c.nav.work },
     { href: "#contact", label: c.nav.contact },
   ];
   return (
@@ -95,33 +125,86 @@ function Nav() {
   );
 }
 
-/** DM Mono section label with a hairline that runs to the page edge. */
+/** DM Mono section label with a hairline that draws in. */
 function SectionLabel({ text, id }: { text: string; id?: string }) {
   return (
-    <div id={id} className="flex items-center gap-4 scroll-mt-24">
-      <span className="label text-orangetext">{text}</span>
-      <span className="h-px flex-1 bg-rule" aria-hidden />
-    </div>
+    <Reveal>
+      <div id={id} className="flex items-center gap-4 scroll-mt-24">
+        <span className="label text-orangetext">{text}</span>
+        <span className="drawline h-px flex-1 bg-rule" aria-hidden />
+      </div>
+    </Reveal>
   );
 }
 
 function Hero() {
   const c = useContent();
+  const imgRef = useParallax(0.05);
   return (
-    <section className="mx-auto max-w-page px-6 pb-24 pt-36 md:px-10 md:pt-44">
-      <SectionLabel text={c.hero.label} />
-      <h1 className="mt-10 max-w-[14ch] font-display text-[clamp(2.6rem,7.2vw,6.2rem)] font-bold leading-[1.02] tracking-display">
-        {c.hero.headline}
-      </h1>
-      <div className="mt-12 grid gap-10 md:grid-cols-12">
-        <p className="max-w-reading text-[17px] leading-[1.55] text-graphite/85 md:col-span-7">
-          {c.hero.sub}
-        </p>
-        <div className="md:col-span-5 md:justify-self-end md:text-right">
-          <p className="label leading-[2] text-graphite/55">{c.hero.meta}</p>
+    <section className="relative">
+      <div className="mx-auto grid max-w-page gap-12 px-6 pb-20 pt-32 md:grid-cols-12 md:px-10 md:pb-24 md:pt-40">
+        <div className="md:col-span-7">
+          <div className="rise" style={{ "--d": "0.05s" } as React.CSSProperties}>
+            <div className="flex items-center gap-4">
+              <span className="label text-orangetext">{c.hero.label}</span>
+              <span className="h-px w-28 bg-rule" aria-hidden />
+            </div>
+          </div>
+          <h1
+            className="rise mt-10 max-w-[14ch] font-display text-[clamp(2.6rem,6.4vw,5.6rem)] font-bold leading-[1.02] tracking-display"
+            style={{ "--d": "0.18s" } as React.CSSProperties}
+          >
+            {c.hero.headline}
+          </h1>
+          <p
+            className="rise mt-10 max-w-reading text-[17px] leading-[1.55] text-graphite/85"
+            style={{ "--d": "0.34s" } as React.CSSProperties}
+          >
+            {c.hero.sub}
+          </p>
+          <p
+            className="rise label mt-12 leading-[2] text-graphite/55"
+            style={{ "--d": "0.5s" } as React.CSSProperties}
+          >
+            {c.hero.meta}
+          </p>
+        </div>
+
+        <div
+          className="rise md:col-span-5"
+          style={{ "--d": "0.3s" } as React.CSSProperties}
+        >
+          <div ref={imgRef} className="photo aspect-[3/4] w-full md:aspect-auto md:h-full md:min-h-[520px]">
+            <img
+              src="/img/arch-hero.jpg"
+              alt="Pale concrete architecture with a graphite canopy and a single burnt-orange plane"
+              loading="eager"
+            />
+          </div>
+          <p className="label mt-3 text-graphite/45">{c.hero.imageCaption}</p>
         </div>
       </div>
     </section>
+  );
+}
+
+/** Slow structural marquee — the group's vocabulary in one line. */
+function Marquee() {
+  const c = useContent();
+  const row = (key: string) => (
+    <div key={key} className="marquee-row flex shrink-0 items-center" aria-hidden={key === "b"}>
+      {c.marquee.map((w, i) => (
+        <span key={`${key}-${i}`} className="flex items-center">
+          <span className="label whitespace-nowrap px-8 py-4 text-graphite/55">{w}</span>
+          <span className="h-1 w-1 bg-orange" aria-hidden />
+        </span>
+      ))}
+    </div>
+  );
+  return (
+    <div className="overflow-hidden border-y hairline bg-white">
+      <div className="marquee-track">{[row("a"), row("b")]}</div>
+    </div>
   );
 }
 
@@ -144,7 +227,9 @@ function What() {
           {c.what.columns.map((col, i) => (
             <div
               key={col.title}
-              className={`border-b hairline py-10 md:pr-12 ${i === 1 ? "md:border-l md:pl-12" : ""}`}
+              className={`group border-b hairline py-10 transition-colors hover:bg-wash md:pr-12 ${
+                i === 1 ? "md:border-l md:pl-12" : ""
+              } ${i === 0 ? "md:pl-0" : ""} px-0 md:px-0`}
             >
               <h3 className="font-display text-[22px] font-bold tracking-display">{col.title}</h3>
               <p className="mt-4 max-w-reading text-[15px] leading-[1.6] text-graphite/80">
@@ -176,7 +261,7 @@ function What() {
   );
 }
 
-/** The one dark moment on the page: the Partnership Standard panel (section 01). */
+/** The one dark moment on the page: the Partnership Standard panel. */
 function Standard() {
   const c = useContent();
   return (
@@ -241,8 +326,10 @@ function Projects() {
       <div className="mt-14 border-t hairline">
         {c.projects.items.map((p) => {
           const inner = (
-            <div className="grid gap-4 py-10 md:grid-cols-12 md:items-baseline">
-              <span className="font-mono text-[13px] text-graphite/45 md:col-span-1">{p.no}</span>
+            <div className="grid gap-4 py-10 transition-transform duration-500 ease-out group-hover:translate-x-2 md:grid-cols-12 md:items-baseline">
+              <span className="font-mono text-[13px] text-graphite/45 transition-colors group-hover:text-orangetext md:col-span-1">
+                {p.no}
+              </span>
               <div className="md:col-span-4">
                 <h3 className="font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-bold tracking-display">
                   {p.name}
@@ -253,7 +340,10 @@ function Projects() {
               <div className="md:col-span-2 md:text-right">
                 {p.href ? (
                   <span className="label inline-block border-b border-orangetext pb-1 text-orangetext">
-                    {c.projects.visit} ↗
+                    {c.projects.visit}{" "}
+                    <span className="inline-block transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                      ↗
+                    </span>
                   </span>
                 ) : (
                   <span className="label text-graphite/45">{p.status}</span>
@@ -268,18 +358,71 @@ function Projects() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${p.name} — ${p.linkLabel}`}
-                className="block border-b hairline transition-colors hover:bg-wash"
+                className="group block border-b hairline transition-colors hover:bg-wash"
               >
                 {inner}
               </a>
             </Reveal>
           ) : (
             <Reveal key={p.no}>
-              <div className="border-b hairline">{inner}</div>
+              <div className="group border-b hairline">{inner}</div>
             </Reveal>
           );
         })}
       </div>
+    </section>
+  );
+}
+
+/** Selected work — typographic marks, equal optical weight (co-branding rule). */
+function Work() {
+  const c = useContent();
+  const bandRef = useParallax(0.07);
+  return (
+    <section className="pb-24">
+      <div className="mx-auto max-w-page px-6 md:px-10">
+        <SectionLabel text={c.work.label} id="work" />
+        <Reveal>
+          <h2 className="mt-8 max-w-[20ch] font-display text-[clamp(1.9rem,4vw,3.2rem)] font-bold leading-[1.08] tracking-display">
+            {c.work.heading}
+          </h2>
+          <p className="mt-5 max-w-reading text-[16px] leading-[1.55] text-graphite/80">
+            {c.work.intro}
+          </p>
+        </Reveal>
+
+        <Reveal>
+          <div className="mt-14 grid border-t hairline sm:grid-cols-3">
+            {c.work.clients.map((cl, i) => (
+              <div
+                key={cl.name}
+                className={`group flex min-h-[180px] flex-col justify-between border-b hairline py-8 pr-8 transition-colors hover:bg-wash ${
+                  i > 0 ? "sm:border-l sm:pl-8" : ""
+                }`}
+              >
+                <span className="font-display text-[clamp(1.4rem,2.4vw,2rem)] font-bold tracking-display text-graphite/55 transition-colors duration-300 group-hover:text-graphite">
+                  {cl.name}
+                </span>
+                <span className="label mt-6 text-graphite/45">{cl.sector}</span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+
+      {/* Full-bleed image break — the brand's architecture, drifting slightly. */}
+      <Reveal className="mt-20">
+        <div ref={bandRef} className="photo h-[280px] w-full md:h-[420px]">
+          <img
+            src="/img/arch-band.jpg"
+            alt="Graphite panels and a burnt-orange volume in pale concrete architecture"
+            loading="lazy"
+          />
+        </div>
+        <div className="mx-auto max-w-page px-6 md:px-10">
+          <p className="label mt-3 text-graphite/45">{c.work.bandCaption}</p>
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -348,9 +491,11 @@ function Page() {
       <main id="main">
         <div id="top" />
         <Hero />
+        <Marquee />
         <What />
         <Standard />
         <Projects />
+        <Work />
         <Contact />
       </main>
       <Footer />
