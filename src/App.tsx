@@ -418,22 +418,17 @@ function Projects() {
       <div className="mt-14 border-t hairline">
         {c.projects.items.map((p) => {
           const inner = (
-            <div className="grid gap-4 py-10 transition-transform duration-500 ease-out group-hover:translate-x-2 md:grid-cols-12 md:items-center">
+            <div className="grid gap-4 py-10 transition-transform duration-500 ease-out group-hover:translate-x-2 md:grid-cols-12 md:items-baseline">
               <span className="font-mono text-[13px] text-graphite/45 transition-colors group-hover:text-orangetext md:col-span-1">
                 {p.no}
               </span>
-              {p.img && (
-                <div className="photo aspect-[4/3] w-40 max-w-full md:col-span-2 md:w-full">
-                  <img src={p.img} alt={p.imgAlt ?? ""} loading="lazy" />
-                </div>
-              )}
-              <div className={p.img ? "md:col-span-3" : "md:col-span-4"}>
+              <div className="md:col-span-4">
                 <h3 className="font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-bold tracking-display">
                   {p.name}
                 </h3>
                 <span className="label mt-2 block text-graphite/55">{p.tag}</span>
               </div>
-              <p className="text-[15px] leading-[1.6] text-graphite/80 md:col-span-4">{p.body}</p>
+              <p className="text-[15px] leading-[1.6] text-graphite/80 md:col-span-5">{p.body}</p>
               <div className="md:col-span-2 md:text-right">
                 {p.href ? (
                   <span className="label inline-block border-b border-orangetext pb-1 text-orangetext">

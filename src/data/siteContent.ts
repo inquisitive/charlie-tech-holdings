@@ -219,8 +219,6 @@ const en: SiteContent = {
     items: [
       {
         no: "01",
-        img: "/img/nature/mountain.jpg",
-        imgAlt: "Layered rock formation in black and white",
         name: "Charlie Legal",
         tag: "Legal intelligence",
         body: "Legal intelligence for lawyers, businesses and individuals — research, drafting and analysis with a marketplace of counsel. A distinct product identity with its own audience and palette.",
@@ -230,8 +228,6 @@ const en: SiteContent = {
       },
       {
         no: "02",
-        img: "/img/nature/cliff.jpg",
-        imgAlt: "Dramatic rocky cliff against the sky in black and white",
         name: "Humanoids",
         tag: "Embodied AI",
         body: "Humanoid robotics for industrial and service work, deployed with operating partners — where applied intelligence meets the physical workforce.",
@@ -239,8 +235,6 @@ const en: SiteContent = {
       },
       {
         no: "03",
-        img: "/img/nature/waterfall.jpg",
-        imgAlt: "Waterfall in black and white",
         name: "GEO",
         tag: "Generative engine optimisation",
         body: "Visibility for brands inside AI answers. When customers ask assistants instead of search engines, GEO is how a business gets found, cited and recommended.",
@@ -390,8 +384,6 @@ const zh: SiteContent = {
     items: [
       {
         no: "01",
-        img: "/img/nature/mountain.jpg",
-        imgAlt: "Layered rock formation in black and white",
         name: "Charlie Legal",
         tag: "法律智能",
         body: "面向律师、企业与个人的法律智能——研究、起草与分析，并配有律师匹配平台。拥有独立的产品识别、受众与视觉体系。",
@@ -401,8 +393,6 @@ const zh: SiteContent = {
       },
       {
         no: "02",
-        img: "/img/nature/cliff.jpg",
-        imgAlt: "Dramatic rocky cliff against the sky in black and white",
         name: "Humanoids",
         tag: "具身智能",
         body: "面向工业与服务场景的人形机器人，与运营伙伴共同部署——应用智能走进实体劳动力。",
@@ -410,8 +400,6 @@ const zh: SiteContent = {
       },
       {
         no: "03",
-        img: "/img/nature/waterfall.jpg",
-        imgAlt: "Waterfall in black and white",
         name: "GEO",
         tag: "生成引擎优化",
         body: "让品牌出现在 AI 的回答里。当客户向 AI 助手而非搜索引擎提问时，GEO 决定企业能否被找到、被引用、被推荐。",
