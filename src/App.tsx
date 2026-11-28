@@ -412,17 +412,27 @@ function Work() {
         </Reveal>
 
         <Reveal>
-          <div className="mt-14 grid border-t hairline sm:grid-cols-3">
+          <div className="mt-14 grid border-t hairline sm:grid-cols-2 lg:grid-cols-4">
             {c.work.clients.map((cl, i) => (
               <div
                 key={cl.name}
-                className={`group flex min-h-[180px] flex-col justify-between border-b hairline py-8 pr-8 transition-colors hover:bg-wash ${
+                className={`group flex min-h-[180px] flex-col justify-between border-b hairline px-0 py-8 pr-8 transition-colors hover:bg-wash ${
                   i > 0 ? "sm:border-l sm:pl-8" : ""
                 }`}
               >
-                <span className="font-display text-[clamp(1.4rem,2.4vw,2rem)] font-bold tracking-display text-graphite/55 transition-colors duration-300 group-hover:text-graphite">
-                  {cl.name}
-                </span>
+                <div className="flex h-12 items-center">
+                  {cl.logo ? (
+                    <img
+                      src={cl.logo}
+                      alt={cl.name}
+                      className="h-7 w-auto max-w-full opacity-60 grayscale transition-opacity duration-300 group-hover:opacity-90 md:h-8"
+                    />
+                  ) : (
+                    <span className="font-display text-[clamp(1.3rem,2vw,1.7rem)] font-bold tracking-display text-graphite/55 transition-colors duration-300 group-hover:text-graphite">
+                      {cl.name}
+                    </span>
+                  )}
+                </div>
                 <span className="label mt-6 text-graphite/45">{cl.sector}</span>
               </div>
             ))}

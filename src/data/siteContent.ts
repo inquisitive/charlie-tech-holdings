@@ -71,7 +71,7 @@ export interface SiteContent {
     label: string;
     heading: string;
     intro: string;
-    clients: { name: string; sector: string }[];
+    clients: { name: string; sector: string; logo?: string }[];
     bandCaption: string;
   };
   contact: {
@@ -151,6 +151,7 @@ const en: SiteContent = {
     "GEO",
     "Diageo",
     "Meiban",
+    "L'Oréal",
     "Gusto Collective",
     "Singapore",
   ],
@@ -249,8 +250,9 @@ const en: SiteContent = {
     intro:
       "A selection of businesses the group has worked with across transformation, advisory and delivery.",
     clients: [
-      { name: "Diageo", sector: "Spirits & beverages" },
+      { name: "Diageo", sector: "Spirits & beverages", logo: "/img/logos/diageo.svg" },
       { name: "Meiban", sector: "Precision manufacturing" },
+      { name: "L'Oréal", sector: "Beauty & personal care", logo: "/img/logos/loreal.svg" },
       { name: "Gusto Collective", sector: "Brand technology" },
     ],
     bandCaption: "Quiet architecture. Honest materials. One accent.",
@@ -331,6 +333,7 @@ const zh: SiteContent = {
     "GEO",
     "Diageo",
     "Meiban",
+    "L'Oréal",
     "Gusto Collective",
     "新加坡",
   ],
@@ -413,8 +416,9 @@ const zh: SiteContent = {
     heading: "与领导者同席。",
     intro: "集团在转型、咨询与交付中合作过的部分企业。",
     clients: [
-      { name: "Diageo", sector: "烈酒与饮品" },
+      { name: "Diageo", sector: "烈酒与饮品", logo: "/img/logos/diageo.svg" },
       { name: "Meiban", sector: "精密制造" },
+      { name: "L'Oréal", sector: "美妆与个人护理", logo: "/img/logos/loreal.svg" },
       { name: "Gusto Collective", sector: "品牌科技" },
     ],
     bandCaption: "安静的建筑。诚实的材料。一处点睛。",
