@@ -71,7 +71,6 @@ export interface SiteContent {
     heading: string;
     intro: string;
     clients: { name: string; sector: string; logo?: string }[];
-    bandCaption: string;
   };
   contact: {
     label: string;
@@ -129,7 +128,7 @@ const en: SiteContent = {
       {
         name: "Carol Goh",
         role: "Advisor",
-        bio: "Advises the group on growth, partnerships and market entry across Singapore and the region.",
+        bio: "Chairman of Meiban Group, the S$600 million Singapore precision-manufacturing group whose growth she has led over 25 years — from S$20 million in turnover to a global contract manufacturer. Deep operating expertise across R&D, automation and Industry 4.0.",
         linkedin: "https://www.linkedin.com/in/carolgohsulin/",
       },
     ],
@@ -253,7 +252,6 @@ const en: SiteContent = {
       { name: "L'Oréal", sector: "Beauty & personal care", logo: "/img/logos/loreal.svg" },
       { name: "Gusto Collective", sector: "Brand technology" },
     ],
-    bandCaption: "Quiet architecture. Honest materials. One accent.",
   },
   contact: {
     label: "06 / Contact",
@@ -310,7 +308,7 @@ const zh: SiteContent = {
       {
         name: "Carol Goh",
         role: "顾问",
-        bio: "为集团在新加坡及区域市场的增长、合作与市场进入提供咨询。",
+        bio: "Meiban 集团主席。二十五年间带领这家新加坡精密制造集团从两千万新元营收成长为六亿新元的全球合约制造商，深谙研发、自动化与工业 4.0。",
         linkedin: "https://www.linkedin.com/in/carolgohsulin/",
       },
     ],
@@ -418,7 +416,6 @@ const zh: SiteContent = {
       { name: "L'Oréal", sector: "美妆与个人护理", logo: "/img/logos/loreal.svg" },
       { name: "Gusto Collective", sector: "品牌科技" },
     ],
-    bandCaption: "安静的建筑。诚实的材料。一处点睛。",
   },
   contact: {
     label: "06 / 联系",

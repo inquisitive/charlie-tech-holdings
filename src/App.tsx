@@ -448,9 +448,6 @@ function Work() {
             loading="lazy"
           />
         </div>
-        <div className="mx-auto max-w-page px-6 md:px-10">
-          <p className="label mt-3 text-graphite/45">{c.work.bandCaption}</p>
-        </div>
       </Reveal>
     </section>
   );
