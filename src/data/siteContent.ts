@@ -29,7 +29,7 @@ export interface SiteContent {
     label: string;
     heading: string;
     intro: string;
-    members: { name: string; role: string; bio?: string; linkedin: string }[];
+    members: { name: string; role: string; bio?: string; linkedin?: string }[];
     linkedinLabel: string;
   };
   hero: {
@@ -119,11 +119,18 @@ const en: SiteContent = {
       {
         name: "Kong",
         role: "COO",
+        bio: "Runs the group's operations — partnerships, programmes and the day-to-day discipline of taking AI from decision to production across the ventures.",
         linkedin: "https://www.linkedin.com/in/kongaik/",
+      },
+      {
+        name: "Xiaoyin Shen",
+        role: "In-House Counsel",
+        bio: "Practising advocate and solicitor in Singapore, and Managing Director of The Little Law Corporation. Counsel to the group and its ventures.",
       },
       {
         name: "Carol Goh",
         role: "Advisor",
+        bio: "Advises the group on growth, partnerships and market entry across Singapore and the region.",
         linkedin: "https://www.linkedin.com/in/carolgohsulin/",
       },
     ],
@@ -292,11 +299,18 @@ const zh: SiteContent = {
       {
         name: "Kong",
         role: "首席运营官",
+        bio: "统筹集团运营——合作伙伴、项目推进，以及 AI 从决策到落地的日常执行，贯穿旗下各业务。",
         linkedin: "https://www.linkedin.com/in/kongaik/",
+      },
+      {
+        name: "Xiaoyin Shen",
+        role: "内部法律顾问",
+        bio: "新加坡执业律师，The Little Law Corporation 董事总经理。为集团及旗下业务提供法律顾问服务。",
       },
       {
         name: "Carol Goh",
         role: "顾问",
+        bio: "为集团在新加坡及区域市场的增长、合作与市场进入提供咨询。",
         linkedin: "https://www.linkedin.com/in/carolgohsulin/",
       },
     ],

@@ -545,14 +545,16 @@ function TeamPage() {
                 )}
               </div>
               <div className="md:col-span-2 md:text-right">
-                <a
-                  href={m.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="label inline-block border-b border-graphite/40 pb-1 text-graphite/70 transition-colors hover:border-graphite hover:text-graphite"
-                >
-                  {c.team.linkedinLabel} ↗
-                </a>
+                {m.linkedin && (
+                  <a
+                    href={m.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="label inline-block border-b border-graphite/40 pb-1 text-graphite/70 transition-colors hover:border-graphite hover:text-graphite"
+                  >
+                    {c.team.linkedinLabel} ↗
+                  </a>
+                )}
               </div>
             </div>
           </Reveal>
