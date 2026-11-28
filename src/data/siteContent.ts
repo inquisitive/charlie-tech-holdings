@@ -23,7 +23,15 @@ export interface Labelled {
 export interface SiteContent {
   brand: { word: string; descriptor: string };
   toggleLabel: string;
-  nav: { what: string; standard: string; projects: string; work: string; contact: string };
+  nav: { what: string; standard: string; projects: string; work: string; team: string; contact: string };
+  statements: { plain: string; orange: string }[];
+  team: {
+    label: string;
+    heading: string;
+    intro: string;
+    members: { name: string; role: string; bio?: string; linkedin: string }[];
+    linkedinLabel: string;
+  };
   hero: {
     label: string;
     headline: string;
@@ -89,7 +97,37 @@ const en: SiteContent = {
     standard: "The standard",
     projects: "Projects",
     work: "Work",
+    team: "Team",
     contact: "Contact",
+  },
+  statements: [
+    { plain: "Technology should fit the work — ", orange: "not the other way around." },
+    { plain: "Better decisions. Faster delivery. ", orange: "Lower cost." },
+  ],
+  team: {
+    label: "The team",
+    heading: "Operators, not observers.",
+    intro:
+      "A small team, deliberately. Sector knowledge in the room, applied intelligence in the work.",
+    members: [
+      {
+        name: "Nelson Lee",
+        role: "Founder",
+        bio: "Three decades building brands, events and technology across Asia — co-founder of UltraLuxe Singapore and The Advocators & Co, with an active legal and business development practice across APAC.",
+        linkedin: "https://www.linkedin.com/in/nelson-lee-04457625/",
+      },
+      {
+        name: "Kong",
+        role: "COO",
+        linkedin: "https://www.linkedin.com/in/kongaik/",
+      },
+      {
+        name: "Carol Goh",
+        role: "Advisor",
+        linkedin: "https://www.linkedin.com/in/carolgohsulin/",
+      },
+    ],
+    linkedinLabel: "LinkedIn",
   },
   hero: {
     label: "01 / The idea",
@@ -228,7 +266,42 @@ const en: SiteContent = {
 const zh: SiteContent = {
   brand: { word: "CHARLIE", descriptor: "TECH HOLDINGS" },
   toggleLabel: "EN",
-  nav: { what: "业务", standard: "合作标准", projects: "项目", work: "客户", contact: "联系" },
+  nav: {
+    what: "业务",
+    standard: "合作标准",
+    projects: "项目",
+    work: "客户",
+    team: "团队",
+    contact: "联系",
+  },
+  statements: [
+    { plain: "技术应当适应业务——", orange: "而不是反过来。" },
+    { plain: "更好的决策。更快的交付。", orange: "更低的成本。" },
+  ],
+  team: {
+    label: "团队",
+    heading: "实干者，而非旁观者。",
+    intro: "刻意保持精干的团队。行业知识在场，应用智能在手。",
+    members: [
+      {
+        name: "Nelson Lee",
+        role: "创始人",
+        bio: "三十年深耕亚洲品牌、活动与科技领域——UltraLuxe Singapore 与 The Advocators & Co 联合创始人，并在亚太地区从事法律与业务拓展工作。",
+        linkedin: "https://www.linkedin.com/in/nelson-lee-04457625/",
+      },
+      {
+        name: "Kong",
+        role: "首席运营官",
+        linkedin: "https://www.linkedin.com/in/kongaik/",
+      },
+      {
+        name: "Carol Goh",
+        role: "顾问",
+        linkedin: "https://www.linkedin.com/in/carolgohsulin/",
+      },
+    ],
+    linkedinLabel: "LinkedIn",
+  },
   hero: {
     label: "01 / 理念",
     headline: "让 AI 智能为组织创造实效。",

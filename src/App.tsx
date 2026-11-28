@@ -90,16 +90,17 @@ function Nav() {
   const c = useContent();
   const { lang, toggle } = useLang();
   const links = [
-    { href: "#what", label: c.nav.what },
-    { href: "#standard", label: c.nav.standard },
-    { href: "#projects", label: c.nav.projects },
-    { href: "#work", label: c.nav.work },
-    { href: "#contact", label: c.nav.contact },
+    { href: "/#what", label: c.nav.what },
+    { href: "/#standard", label: c.nav.standard },
+    { href: "/#projects", label: c.nav.projects },
+    { href: "/#work", label: c.nav.work },
+    { href: "/team", label: c.nav.team },
+    { href: "/#contact", label: c.nav.contact },
   ];
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b hairline bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-page items-center justify-between px-6 md:px-10">
-        <a href="#top" aria-label="Charlie Tech Holdings — top">
+        <a href="/" aria-label="Charlie Tech Holdings — home">
           <Wordmark />
         </a>
         <nav className="flex items-center gap-6 md:gap-8">
@@ -183,6 +184,25 @@ function Hero() {
           </div>
           <p className="label mt-3 text-graphite/45">{c.hero.imageCaption}</p>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Brandtech-style interstitial: one statement, huge, with one orange turn. */
+function Statement({ index }: { index: number }) {
+  const c = useContent();
+  const s = c.statements[index];
+  if (!s) return null;
+  return (
+    <section className="border-y hairline bg-wash">
+      <div className="mx-auto max-w-page px-6 py-24 md:px-10 md:py-32">
+        <Reveal>
+          <p className="max-w-[24ch] font-display text-[clamp(1.9rem,4.6vw,3.8rem)] font-bold leading-[1.1] tracking-display">
+            {s.plain}
+            <span className="text-orange">{s.orange}</span>
+          </p>
+        </Reveal>
       </div>
     </section>
   );
@@ -478,7 +498,90 @@ function Footer() {
   );
 }
 
+/** Team page — leadership, Brandtech-style: name, role, bio, outbound profile. */
+function TeamPage() {
+  const c = useContent();
+  const initials = (name: string) =>
+    name
+      .split(/\s+/)
+      .map((w) => w[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase();
+  return (
+    <main id="main" className="mx-auto max-w-page px-6 pb-24 pt-32 md:px-10 md:pt-40">
+      <SectionLabel text={c.team.label} id="team" />
+      <Reveal>
+        <h1 className="mt-10 max-w-[16ch] font-display text-[clamp(2.4rem,5.8vw,5rem)] font-bold leading-[1.04] tracking-display">
+          {c.team.heading}
+        </h1>
+        <p className="mt-8 max-w-reading text-[17px] leading-[1.55] text-graphite/85">
+          {c.team.intro}
+        </p>
+      </Reveal>
+
+      <div className="mt-16 border-t hairline">
+        {c.team.members.map((m) => (
+          <Reveal key={m.name}>
+            <div className="grid gap-6 border-b hairline py-12 md:grid-cols-12 md:items-start">
+              <div className="md:col-span-2">
+                <div className="flex h-24 w-24 items-center justify-center bg-wash md:h-28 md:w-28">
+                  <span className="font-display text-[1.6rem] font-bold tracking-display text-graphite/70">
+                    {initials(m.name)}
+                  </span>
+                </div>
+              </div>
+              <div className="md:col-span-3">
+                <h2 className="font-display text-[clamp(1.5rem,2.8vw,2.1rem)] font-bold tracking-display">
+                  {m.name}
+                </h2>
+                <span className="label mt-2 block text-orangetext">{m.role}</span>
+              </div>
+              <div className="md:col-span-5">
+                {m.bio && (
+                  <p className="max-w-reading text-[15px] leading-[1.6] text-graphite/80">
+                    {m.bio}
+                  </p>
+                )}
+              </div>
+              <div className="md:col-span-2 md:text-right">
+                <a
+                  href={m.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label inline-block border-b border-graphite/40 pb-1 text-graphite/70 transition-colors hover:border-graphite hover:text-graphite"
+                >
+                  {c.team.linkedinLabel} ↗
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </main>
+  );
+}
+
+function HomePage() {
+  return (
+    <main id="main">
+      <div id="top" />
+      <Hero />
+      <Marquee />
+      <What />
+      <Statement index={0} />
+      <Standard />
+      <Projects />
+      <Work />
+      <Statement index={1} />
+      <Contact />
+    </main>
+  );
+}
+
 function Page() {
+  const isTeam =
+    typeof window !== "undefined" && window.location.pathname.replace(/\/+$/, "") === "/team";
   return (
     <>
       <a
@@ -488,16 +591,7 @@ function Page() {
         Skip to content
       </a>
       <Nav />
-      <main id="main">
-        <div id="top" />
-        <Hero />
-        <Marquee />
-        <What />
-        <Standard />
-        <Projects />
-        <Work />
-        <Contact />
-      </main>
+      {isTeam ? <TeamPage /> : <HomePage />}
       <Footer />
     </>
   );
