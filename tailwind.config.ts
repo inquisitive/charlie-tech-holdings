@@ -1,52 +1,36 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Design tokens are sourced directly from the creative brief and the palette
- * abstracted from the supplied photographs. Keep these names semantic so a
- * later theme pass can retune values without touching component markup.
+ * Design tokens from Corporate Identity Edition 03 (Nov 2026), section 05.
+ * One accent, used sparingly: aim for ~70% white, 25% graphite, 5% orange.
  */
 const config: Config = {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        space: "#090B10", // near-black / deep space (base field)
-        ivory: "#E5E2D7", // lunar-ivory text & paper
-        rocket: "#D8212A", // rocket red accent (used sparingly)
-        steel: "#C9CDD0", // brushed-steel silver
-        teal: "#60737A", // muted teal-blue shadow
-        archive: "#FAF5E8", // warm archive-paper tone
+        white: "#FFFFFF", // primary page
+        wash: "#F5F5F5", // panels and cards
+        rule: "#D9DADD", // 1px structure
+        graphite: "#202124", // text and fills
+        night: "#121315", // dark covers
+        orange: "#C5522C", // fills and large type
+        orangetext: "#B84D29", // small text only (AA on wash)
       },
       fontFamily: {
-        // Editorial high-contrast serif for display; technical grotesk for utility.
-        display: ['"Fraunces"', "ui-serif", "Georgia", "serif"],
-        grotesk: ['"Space Grotesk"', "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ['"Inter Tight"', "ui-sans-serif", "system-ui", "sans-serif"],
+        body: ['"Inter"', "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ['"DM Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       letterSpacing: {
-        eyebrow: "0.28em",
-        wide2: "0.14em",
+        display: "-0.025em", // headings / wordmark tracking
+        word: "0.025em", // CHARLIE wordmark
+        label: "0.12em", // DM Mono labels
+        descriptor: "0.18em", // TECH HOLDINGS descriptor
       },
       maxWidth: {
+        page: "1280px",
         reading: "62ch",
-      },
-      boxShadow: {
-        // Directional, warm "physical paper" shadow — not the generic soft grey.
-        paper:
-          "0 2px 2px rgba(9,11,16,0.20), 0 14px 30px rgba(9,11,16,0.45), 0 40px 80px rgba(9,11,16,0.35)",
-        "paper-sm":
-          "0 1px 1px rgba(9,11,16,0.24), 0 8px 18px rgba(9,11,16,0.40)",
-      },
-      transitionTimingFunction: {
-        archive: "cubic-bezier(0.22, 1, 0.36, 1)",
-      },
-      keyframes: {
-        "aperture-in": {
-          "0%": { opacity: "0", transform: "scale(0.985)" },
-          "100%": { opacity: "1", transform: "scale(1)" },
-        },
-      },
-      animation: {
-        "aperture-in": "aperture-in 900ms cubic-bezier(0.22,1,0.36,1) both",
       },
     },
   },

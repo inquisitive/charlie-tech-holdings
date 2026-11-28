@@ -1,306 +1,288 @@
 /**
  * Single source of truth for all copy, in English and Simplified Chinese.
- * Components read the active language via `useContent()` (see lang-context).
- * Verified figures / links can be swapped here without touching components.
+ * Copy follows Corporate Identity Edition 03 (Nov 2026):
+ * clear, helpful, warm, quietly confident. Short sentences. No theatre.
  */
 
 export type Lang = "en" | "zh";
 
-export interface Division {
+export interface Project {
+  no: string;
+  name: string;
   tag: string;
-  title: string;
-  focus: string;
-  capability: string;
+  body: string;
+  href?: string;
+  linkLabel?: string;
+  status?: string;
 }
 export interface Labelled {
   title: string;
   body: string;
 }
-export interface Entity {
-  name: string;
-  domain?: string;
-  body: string;
-}
 
 export interface SiteContent {
-  brand: string;
-  /** Label shown ON the toggle to switch to the other language. */
+  brand: { word: string; descriptor: string };
   toggleLabel: string;
-  intro: { eyebrow: string; headline: string; subhead: string; microcopy: string };
+  nav: { what: string; standard: string; projects: string; contact: string };
   hero: {
-    sectionLabel: string;
+    label: string;
     headline: string;
     sub: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
-    metadataPill: string;
+    meta: string;
   };
-  philosophy: { sectionLabel: string; lines: [string, string]; attribution: string };
-  ecosystem: { sectionLabel: string; heading: string; intro: string; divisions: Division[] };
-  operate: {
-    sectionLabel: string;
+  what: {
+    label: string;
     heading: string;
-    points: Labelled[];
-    metricsHeading: string;
-    metrics: Labelled[];
+    intro: string;
+    columns: Labelled[];
+    modelsLabel: string;
+    modelsHeading: string;
+    models: Labelled[];
+    modelsNote: string;
   };
-  entities: { sectionLabel: string; heading: string; intro: string; items: Entity[] };
+  standard: {
+    label: string;
+    heading: string;
+    panelLabel: string;
+    panelHeading: string;
+    panelSub: string;
+    thresholds: { value: string; caption: string }[];
+    footnote: string;
+    practice: Labelled[];
+  };
+  projects: {
+    label: string;
+    heading: string;
+    intro: string;
+    items: Project[];
+    visit: string;
+  };
   contact: {
-    sectionLabel: string;
+    label: string;
     heading: string;
     body: string;
-    cta: string;
     emailLabel: string;
     email: string;
     addressLabel: string;
     address: string;
-    wechatLabel: string;
-    wechatHint: string;
   };
-  footer: { tagline: string; rights: string };
+  footer: { line: string; rights: string };
 }
 
 const EMAIL = "nelson@charlie-holdings.ai";
 const ADDRESS = "328 N Bridge Rd, #02-20 Raffles Hotel Arcade, Singapore 188719";
 
 const en: SiteContent = {
-  brand: "CHARLIE TECH HOLDINGS",
+  brand: { word: "CHARLIE", descriptor: "TECH HOLDINGS" },
   toggleLabel: "中文",
-  intro: {
-    eyebrow: "CHARLIE TECH HOLDINGS",
-    headline: "A Collected Intelligence.",
-    subhead:
-      "A global AI innovation collective — uniting legaltech intelligence, enterprise tokenized compute, and board-level AI advisory.",
-    microcopy: "Scroll to enter",
-  },
+  nav: { what: "What we do", standard: "The standard", projects: "Projects", contact: "Contact" },
   hero: {
-    sectionLabel: "01 — THE COLLECTIVE",
-    headline: "Engineering the Architecture of Next-Generation Intelligence",
-    sub: "Charlie Tech Holdings orchestrates vertical AI innovation across legal compliance, enterprise tokenized infrastructure, and executive AI advisory.",
-    ctaPrimary: "Explore Our Ecosystem",
-    ctaSecondary: "Partner With Us",
-    metadataPill: "AI Innovation Ecosystem · Singapore",
+    label: "01 / The idea",
+    headline: "Make intelligence useful to people.",
+    sub: "Charlie Tech Holdings is the AI transformation and products group for industry leaders. We combine sector knowledge with applied intelligence, so the technology fits the work rather than the other way around.",
+    meta: "Singapore / Est. 2026 / Industry expertise. Applied intelligence.",
   },
-  philosophy: {
-    sectionLabel: "02 — PHILOSOPHY",
-    lines: [
-      "Artificial intelligence is no longer merely a feature or a tool.",
-      "It is the underlying infrastructure of modern business and culture.",
-    ],
-    attribution: "— Charlie Tech Holdings",
-  },
-  ecosystem: {
-    sectionLabel: "03 — THE ECOSYSTEM",
-    heading: "Specialised entities, one architecture.",
+  what: {
+    label: "02 / What we do",
+    heading: "One group. Two ways to create value.",
     intro:
-      "We move beyond generic AI implementation to architect purpose-built, industry-defining intelligence ecosystems — combining deep domain expertise with sovereign compute models and generative synthesis.",
-    divisions: [
+      "AI transformation for established businesses, and industry-specific products built with operating partners.",
+    columns: [
       {
-        tag: "01",
-        title: "Charlie Legal",
-        focus: "Vertical Domain Intelligence",
-        capability:
-          "Contract synthesis, regulatory risk modeling, and zero-trust document intelligence.",
+        title: "AI transformation",
+        body: "Advisory and delivery for established businesses. We work with leadership to decide where AI belongs in the business, then build and run it — strategy, vendor and model selection, deployment and governance.",
       },
       {
-        tag: "02",
-        title: "Charlie Compute & Tokenized Assets",
-        focus: "Enterprise AI Infrastructure",
-        capability:
-          "Bespoke AI token sales for MNCs, compute allocation hedging, and decentralised asset governance.",
+        title: "Industry products",
+        body: "Products built with operating partners who lead their category. Their sector knowledge, our applied intelligence — launched as businesses in their own right.",
+      },
+    ],
+    modelsLabel: "How we engage",
+    modelsHeading: "Two models. One alignment.",
+    models: [
+      {
+        title: "Fee-based",
+        body: "A classic engagement. Clear scope, clear fees, clear outcomes.",
       },
       {
-        tag: "03",
-        title: "Charlie AI Advisory",
-        focus: "Enterprise AI Transformation",
-        capability:
-          "Board-level AI strategy and deployment, engaged on fees or shared upside — upside partnerships reserved for companies above US$50M revenue.",
+        title: "Upside sharing",
+        body: "Our compensation is tied to the value AI creates in your business. We succeed only when you do.",
+      },
+    ],
+    modelsNote:
+      "Upside sharing is reserved for partners who meet the partnership standard below.",
+  },
+  standard: {
+    label: "03 / The standard",
+    heading: "We choose partners carefully.",
+    panelLabel: "The partnership standard",
+    panelHeading: "Leaders in their category.",
+    panelSub: "Plus at least one financial threshold:",
+    thresholds: [
+      { value: "US$1M+", caption: "Net profit" },
+      { value: "US$20M+", caption: "Annual revenue" },
+    ],
+    footnote:
+      "Either threshold qualifies, provided category leadership is also evidenced. Revenue means gross revenue. Financial-year, currency and accounting definitions are confirmed during diligence.",
+    practice: [
+      {
+        title: "Leadership first",
+        body: "Evidence category leadership before assessing financial fit.",
+      },
+      {
+        title: "A clear basis",
+        body: "Confirm the reporting period, currency and accounting definitions.",
+      },
+      {
+        title: "Discretion always",
+        body: "Use partner names and business information only with permission.",
       },
     ],
   },
-  operate: {
-    sectionLabel: "04 — HOW WE OPERATE",
-    heading: "How we operate",
-    points: [
-      {
-        title: "Specialization over Generalization",
-        body: "We build targeted vertical solutions that solve deep industry challenges rather than shallow broad-market tools.",
-      },
-      {
-        title: "Infrastructure-First Approach",
-        body: "From compute reservation tokens to enterprise security protocols, we focus on scalable, secure execution.",
-      },
-      {
-        title: "Skin in the Game",
-        body: "Our advisory works on aligned incentives — straight fees, or shared upside where we succeed only when our clients do.",
-      },
-    ],
-    metricsHeading: "Enterprise impact",
-    metrics: [
-      {
-        title: "Sub-second Precision",
-        body: "High-stakes compliance and legal automation tailored for institutional security.",
-      },
-      {
-        title: "Scalable Liquidity",
-        body: "Predictable tokenized compute allocation engines for multinational operations.",
-      },
-      {
-        title: "Aligned Transformation",
-        body: "AI advisory engagements structured for measurable enterprise outcomes, not billable hours.",
-      },
-    ],
-  },
-  entities: {
-    sectionLabel: "05 — THE ENTITIES",
-    heading: "The Ecosystem in detail",
+  projects: {
+    label: "04 / Projects",
+    heading: "Built as businesses, not demos.",
     intro:
-      "As an overarching innovation collective, Charlie Tech Holdings operates specialised entities across enterprise infrastructure, regulated legal tech, and executive AI advisory.",
+      "Each project carries its own identity, audience and economics. The group carries the standard.",
     items: [
       {
+        no: "01",
         name: "Charlie Legal",
-        domain: "charlie-legal.com",
-        body: "Private legal intelligence for corporate counsel, global law firms, and multi-jurisdictional enterprises — contract synthesis, real-time regulatory mapping, and document intelligence under zero-trust security.",
+        tag: "Legal intelligence",
+        body: "Legal intelligence for lawyers, businesses and individuals — research, drafting and analysis with a marketplace of counsel. A distinct product identity with its own audience and palette.",
+        href: "https://charlie-legal.com/",
+        linkLabel: "charlie-legal.com",
+        status: "Live",
       },
       {
-        name: "Charlie Compute & Tokenized Assets",
-        body: "Charlie Enterprise Compute provides multinationals with structured, tokenized access to enterprise-grade AI resources — bespoke token sale frameworks, long-term compute cost hedging, tokenized API allocations, and decentralised intelligence networks with institutional governance and transparent unit economics.",
+        no: "02",
+        name: "Charlie Humanoids",
+        tag: "Embodied AI",
+        body: "Humanoid robotics for industrial and service work, deployed with operating partners — where applied intelligence meets the physical workforce.",
+        status: "In development",
       },
       {
-        name: "Charlie AI Advisory",
-        body: "Hands-on AI transformation for boards and leadership teams — strategy, vendor and model selection, deployment, and governance. We work under two models: a classic fee-based engagement, or an upside-sharing partnership where our compensation is tied to the value AI creates in your business. Upside-sharing is reserved for companies above US$50 million in annual revenue.",
+        no: "03",
+        name: "Charlie GEO",
+        tag: "Generative engine optimisation",
+        body: "Visibility for brands inside AI answers. When customers ask assistants instead of search engines, GEO is how a business gets found, cited and recommended.",
+        status: "In development",
       },
     ],
+    visit: "Visit",
   },
   contact: {
-    sectionLabel: "06 — PARTNERSHIPS",
-    heading: "Let's build the future of intelligence together.",
-    body: "Whether you are seeking custom enterprise token structures, vertical legaltech deployment, or board-level AI advisory, Charlie Tech Holdings is your strategic partner in AI innovation.",
-    cta: "Make an Enquiry",
-    emailLabel: "Inquiries",
+    label: "05 / Contact",
+    heading: "Talk to us.",
+    body: "If you lead your category and are weighing what AI should do for your business, we would like to hear from you.",
+    emailLabel: "Email",
     email: EMAIL,
     addressLabel: "Office",
     address: ADDRESS,
-    wechatLabel: "WeChat",
-    wechatHint: "Scan to connect",
   },
   footer: {
-    tagline: "Architecting next-generation AI ecosystems.",
-    rights: "Charlie Tech Holdings · Singapore",
+    line: "Simple. Human. Memorable. Universal.",
+    rights: "Charlie Tech Holdings / Singapore",
   },
 };
 
 const zh: SiteContent = {
-  brand: "查理科技控股",
+  brand: { word: "CHARLIE", descriptor: "TECH HOLDINGS" },
   toggleLabel: "EN",
-  intro: {
-    eyebrow: "查理科技控股",
-    headline: "汇聚的智能。",
-    subhead:
-      "一个全球人工智能创新集合体——融合法律科技智能、企业级通证化算力与董事会级 AI 咨询。",
-    microcopy: "向下滚动进入",
-  },
+  nav: { what: "业务", standard: "合作标准", projects: "项目", contact: "联系" },
   hero: {
-    sectionLabel: "01 — 集合体",
-    headline: "构建新一代智能的架构",
-    sub: "查理科技控股在法律合规、企业级通证化基础设施与高管层 AI 咨询领域，统筹推进垂直化的人工智能创新。",
-    ctaPrimary: "探索我们的生态",
-    ctaSecondary: "与我们合作",
-    metadataPill: "人工智能创新生态 · 新加坡",
+    label: "01 / 理念",
+    headline: "让智能真正为人所用。",
+    sub: "查理科技控股是服务行业领导者的 AI 转型与产品集团。我们将行业知识与应用智能相结合——让技术适应业务，而不是让业务迁就技术。",
+    meta: "新加坡 / 成立于 2026 / 行业专长 · 应用智能",
   },
-  philosophy: {
-    sectionLabel: "02 — 理念",
-    lines: [
-      "人工智能不再只是一项功能或一件工具。",
-      "它已成为现代商业与文化的底层基础设施。",
-    ],
-    attribution: "— 查理科技控股",
-  },
-  ecosystem: {
-    sectionLabel: "03 — 生态体系",
-    heading: "专精的实体，统一的架构。",
-    intro:
-      "我们超越通用型人工智能落地，专注于打造目标明确、定义行业的智能生态——将深厚的领域专长与主权算力模型和生成式合成相结合。",
-    divisions: [
+  what: {
+    label: "02 / 业务",
+    heading: "一个集团，两种创造价值的方式。",
+    intro: "为成熟企业提供 AI 转型，并与运营伙伴共建行业专属产品。",
+    columns: [
       {
-        tag: "01",
-        title: "查理法律",
-        focus: "垂直领域智能",
-        capability: "合同合成、监管风险建模与零信任文档智能。",
+        title: "AI 转型",
+        body: "面向成熟企业的咨询与交付。我们与管理层一起判断 AI 在业务中的位置，然后负责建设与运营——战略、供应商与模型选型、部署与治理。",
       },
       {
-        tag: "02",
-        title: "查理算力与通证资产",
-        focus: "企业级人工智能基础设施",
-        capability: "面向跨国企业的定制化 AI 通证发售、算力配置对冲，以及去中心化资产治理。",
-      },
-      {
-        tag: "03",
-        title: "查理 AI 咨询",
-        focus: "企业 AI 转型",
-        capability:
-          "董事会级 AI 战略与落地，采用固定费用或收益共享两种合作模式——收益共享仅面向年营收逾五千万美元的企业。",
+        title: "行业产品",
+        body: "与各自领域的领导者共建产品。他们的行业知识，加上我们的应用智能——以独立业务的形态推向市场。",
       },
     ],
-  },
-  operate: {
-    sectionLabel: "04 — 运作方式",
-    heading: "我们的运作方式",
-    points: [
+    modelsLabel: "合作方式",
+    modelsHeading: "两种模式，同一种利益一致。",
+    models: [
+      { title: "固定费用", body: "经典合作模式。清晰的范围、清晰的费用、清晰的成果。" },
       {
-        title: "专精而非泛化",
-        body: "我们打造聚焦垂直的解决方案，攻克行业深层挑战，而非浅层的大众化工具。",
-      },
-      {
-        title: "基础设施优先",
-        body: "从算力预留通证到企业安全协议，我们专注于可扩展且安全的执行。",
-      },
-      {
-        title: "利益共担",
-        body: "我们的咨询业务以激励一致为原则——或收取固定费用，或共享收益：客户成功，我们才成功。",
+        title: "收益共享",
+        body: "我们的报酬与 AI 为您的业务创造的价值挂钩。您成功，我们才成功。",
       },
     ],
-    metricsHeading: "企业影响力",
-    metrics: [
-      { title: "亚秒级精度", body: "为机构级安全量身打造的高风险合规与法律自动化。" },
-      { title: "可扩展的流动性", body: "面向跨国运营的可预测通证化算力配置引擎。" },
-      { title: "成果导向的转型", body: "AI 咨询以可衡量的企业成果为目标，而非以计费工时为导向。" },
+    modelsNote: "收益共享模式仅面向符合下方合作标准的伙伴。",
+  },
+  standard: {
+    label: "03 / 合作标准",
+    heading: "我们审慎选择伙伴。",
+    panelLabel: "合作标准",
+    panelHeading: "行业领导者。",
+    panelSub: "并至少满足以下一项财务门槛：",
+    thresholds: [
+      { value: "US$1M+", caption: "净利润" },
+      { value: "US$20M+", caption: "年营收" },
+    ],
+    footnote:
+      "满足任一门槛即可，但须同时证明其行业领导地位。营收指总营收。财年、币种及会计口径在尽调中确认。",
+    practice: [
+      { title: "领导力优先", body: "先验证行业领导地位，再评估财务匹配。" },
+      { title: "口径清晰", body: "确认报告期间、币种与会计口径。" },
+      { title: "始终守密", body: "未经许可，不使用伙伴名称与业务信息。" },
     ],
   },
-  entities: {
-    sectionLabel: "05 — 旗下实体",
-    heading: "生态体系详解",
-    intro:
-      "作为一个统领性的创新集合体，查理科技控股在企业基础设施、受监管的法律科技与高管层 AI 咨询领域，运营多个专业实体。",
+  projects: {
+    label: "04 / 项目",
+    heading: "以业务标准打造，而非演示。",
+    intro: "每个项目都有独立的品牌、受众与商业模式。集团承载统一的标准。",
     items: [
       {
-        name: "查理法律",
-        domain: "charlie-legal.com",
-        body: "服务企业法务、全球律所与跨法域企业的私有法律智能——零信任安全下的合同合成、实时监管映射与文档智能。",
+        no: "01",
+        name: "Charlie Legal",
+        tag: "法律智能",
+        body: "面向律师、企业与个人的法律智能——研究、起草与分析，并配有律师匹配平台。拥有独立的产品识别、受众与视觉体系。",
+        href: "https://charlie-legal.com/",
+        linkLabel: "charlie-legal.com",
+        status: "已上线",
       },
       {
-        name: "查理算力与通证资产",
-        body: "查理企业算力为跨国企业提供结构化、通证化的企业级人工智能资源访问——定制化通证发售框架、长期算力成本对冲、通证化 API 额度，以及具备机构治理与透明单位经济的去中心化智能网络。",
+        no: "02",
+        name: "Charlie Humanoids",
+        tag: "具身智能",
+        body: "面向工业与服务场景的人形机器人，与运营伙伴共同部署——应用智能走进实体劳动力。",
+        status: "开发中",
       },
       {
-        name: "查理 AI 咨询",
-        body: "为董事会与管理层提供实战型 AI 转型服务——战略规划、供应商与模型选型、部署落地及治理。我们提供两种合作模式：传统的固定费用制，或收益共享合伙制——报酬与 AI 为企业创造的价值直接挂钩。收益共享模式仅面向年营收超过五千万美元的企业。",
+        no: "03",
+        name: "Charlie GEO",
+        tag: "生成引擎优化",
+        body: "让品牌出现在 AI 的回答里。当客户向 AI 助手而非搜索引擎提问时，GEO 决定企业能否被找到、被引用、被推荐。",
+        status: "开发中",
       },
     ],
+    visit: "访问",
   },
   contact: {
-    sectionLabel: "06 — 合作",
-    heading: "携手共建智能的未来。",
-    body: "无论您需要定制化的企业通证架构、垂直法律科技部署，抑或董事会级 AI 咨询，查理科技控股都是您在人工智能创新之路上的战略伙伴。",
-    cta: "立即咨询",
-    emailLabel: "咨询",
+    label: "05 / 联系",
+    heading: "与我们对话。",
+    body: "如果您是行业中的领导者，正在思考 AI 能为业务带来什么，欢迎与我们联系。",
+    emailLabel: "邮箱",
     email: EMAIL,
     addressLabel: "办公地址",
     address: ADDRESS,
-    wechatLabel: "微信",
-    wechatHint: "扫码添加",
   },
-  footer: { tagline: "构建新一代人工智能生态。", rights: "查理科技控股 · 新加坡" },
+  footer: {
+    line: "简单。人本。难忘。普适。",
+    rights: "查理科技控股 / 新加坡",
+  },
 };
 
 export const CONTENT: Record<Lang, SiteContent> = { en, zh };
