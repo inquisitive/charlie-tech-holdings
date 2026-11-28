@@ -1,0 +1,50 @@
+[
+  {
+    "file": "ocean-wave.jpg",
+    "title": "Captivating monochrome image of powerful ocean waves crashing at sea",
+    "photographer": "Lucas Andreatta",
+    "pexels_id": 13347900,
+    "url": "https://www.pexels.com/photo/13347900/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "misty-forest.jpg",
+    "title": "Dramatic misty forest landscape in black and white",
+    "photographer": "Mik Dominguez",
+    "pexels_id": 31454994,
+    "url": "https://www.pexels.com/photo/31454994/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "mountain.jpg",
+    "title": "Black and white picture of a rock formation",
+    "photographer": "zhou shen",
+    "pexels_id": 18375902,
+    "url": "https://www.pexels.com/photo/black-and-white-picture-of-a-rock-formation-18375902/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "waterfall.jpg",
+    "title": "Waterfall in black and white",
+    "photographer": "Luca Istrate",
+    "pexels_id": 15456224,
+    "url": "https://www.pexels.com/photo/waterfall-in-black-and-white-15456224/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "leaf.jpg",
+    "title": "Grayscale photo of fern leaf",
+    "photographer": "Toni Clavel",
+    "pexels_id": 14437306,
+    "url": "https://www.pexels.com/photo/grayscale-photo-of-fern-leaf-14437306/",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "cliff.jpg",
+    "title": "Dramatic black and white rocky cliff landscape",
+    "photographer": "Kate R",
+    "pexels_id": 29895916,
+    "url": "https://www.pexels.com/photo/dramatic-black-and-white-rocky-cliff-landscape-29895916/",
+    "licence": "Pexels License"
+  }
+]

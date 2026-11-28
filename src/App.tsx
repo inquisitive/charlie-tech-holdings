@@ -72,7 +72,7 @@ function GradientField() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (window.matchMedia("(hover: none)").matches) return;
     const blobs = [...el.querySelectorAll<HTMLElement>(".blob-wrap")];
-    const factors = [0.05, -0.035, 0.025];
+    const factors = [0.1, -0.07, 0.05];
     let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, running = true;
     const onMove = (e: MouseEvent) => {
       tx = e.clientX / window.innerWidth - 0.5;
@@ -250,8 +250,8 @@ function Hero() {
         >
           <div ref={imgRef} className="photo aspect-[3/4] w-full md:aspect-auto md:h-full md:min-h-[520px]">
             <img
-              src="/img/mono-hero.jpg"
-              alt="A black architectural monolith against a pale panel wall"
+              src="/img/nature/leaf.jpg"
+              alt="Fern leaf in close-up, black and white"
               loading="eager"
             />
           </div>
@@ -267,7 +267,7 @@ function Statement({ index }: { index: number }) {
   const s = c.statements[index];
   if (!s) return null;
   return (
-    <section className="border-y hairline bg-wash/70 backdrop-blur-[2px]">
+    <section className="border-y hairline bg-white/30 backdrop-blur-[2px]">
       <div className="mx-auto max-w-page px-6 py-24 md:px-10 md:py-32">
         <Reveal>
           <p className="max-w-[24ch] font-display text-[clamp(1.9rem,4.6vw,3.8rem)] font-bold leading-[1.1] tracking-display">
@@ -294,7 +294,7 @@ function Marquee() {
     </div>
   );
   return (
-    <div className="overflow-hidden border-y hairline bg-white/60 backdrop-blur-[2px]">
+    <div className="overflow-hidden border-y hairline bg-white/40 backdrop-blur-[2px]">
       <div className="marquee-track">{[row("a"), row("b")]}</div>
     </div>
   );
@@ -418,17 +418,22 @@ function Projects() {
       <div className="mt-14 border-t hairline">
         {c.projects.items.map((p) => {
           const inner = (
-            <div className="grid gap-4 py-10 transition-transform duration-500 ease-out group-hover:translate-x-2 md:grid-cols-12 md:items-baseline">
+            <div className="grid gap-4 py-10 transition-transform duration-500 ease-out group-hover:translate-x-2 md:grid-cols-12 md:items-center">
               <span className="font-mono text-[13px] text-graphite/45 transition-colors group-hover:text-orangetext md:col-span-1">
                 {p.no}
               </span>
-              <div className="md:col-span-4">
+              {p.img && (
+                <div className="photo aspect-[4/3] w-40 max-w-full md:col-span-2 md:w-full">
+                  <img src={p.img} alt={p.imgAlt ?? ""} loading="lazy" />
+                </div>
+              )}
+              <div className={p.img ? "md:col-span-3" : "md:col-span-4"}>
                 <h3 className="font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-bold tracking-display">
                   {p.name}
                 </h3>
                 <span className="label mt-2 block text-graphite/55">{p.tag}</span>
               </div>
-              <p className="text-[15px] leading-[1.6] text-graphite/80 md:col-span-5">{p.body}</p>
+              <p className="text-[15px] leading-[1.6] text-graphite/80 md:col-span-4">{p.body}</p>
               <div className="md:col-span-2 md:text-right">
                 {p.href ? (
                   <span className="label inline-block border-b border-orangetext pb-1 text-orangetext">
@@ -516,8 +521,8 @@ function Work() {
       <Reveal className="mt-20">
         <div ref={bandRef} className="photo h-[280px] w-full md:h-[420px]">
           <img
-            src="/img/mono-band.jpg"
-            alt="Warm light pooling along a row of dark architectural columns"
+            src="/img/nature/ocean-wave.jpg"
+            alt="Powerful ocean wave crashing, in black and white"
             loading="lazy"
           />
         </div>
@@ -597,6 +602,16 @@ function TeamPage() {
         <p className="mt-8 max-w-reading text-[17px] leading-[1.55] text-graphite/85">
           {c.team.intro}
         </p>
+      </Reveal>
+
+      <Reveal className="mt-14">
+        <div className="photo h-[220px] w-full md:h-[320px]">
+          <img
+            src="/img/nature/misty-forest.jpg"
+            alt="Mist rolling over a dark forested ridge, black and white"
+            loading="lazy"
+          />
+        </div>
       </Reveal>
 
       <div className="mt-16 border-t hairline">
