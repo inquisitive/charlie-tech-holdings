@@ -151,7 +151,7 @@ function Hero() {
             </div>
           </div>
           <h1
-            className="rise mt-10 max-w-[14ch] font-display text-[clamp(2.6rem,6.4vw,5.6rem)] font-bold leading-[1.02] tracking-display"
+            className="rise mt-10 max-w-[16ch] font-display text-[clamp(2.4rem,5.8vw,5rem)] font-bold leading-[1.04] tracking-display"
             style={{ "--d": "0.18s" } as React.CSSProperties}
           >
             {c.hero.headline}
