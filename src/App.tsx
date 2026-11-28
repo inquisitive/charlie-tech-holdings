@@ -182,7 +182,6 @@ function Hero() {
               loading="eager"
             />
           </div>
-          <p className="label mt-3 text-graphite/45">{c.hero.imageCaption}</p>
         </div>
       </div>
     </section>

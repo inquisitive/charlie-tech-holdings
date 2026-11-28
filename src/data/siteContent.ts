@@ -37,7 +37,6 @@ export interface SiteContent {
     headline: string;
     sub: string;
     meta: string;
-    imageCaption: string;
   };
   marquee: string[];
   what: {
@@ -141,7 +140,6 @@ const en: SiteContent = {
     headline: "Make AI intelligence impactful for organizations.",
     sub: "Charlie Tech Holdings is the AI transformation and products group for industry leaders. We combine sector knowledge with applied intelligence, so the technology fits the work rather than the other way around.",
     meta: "Singapore / Est. 2026 / Industry expertise. Applied intelligence.",
-    imageCaption: "Pale concrete, graphite and one orange plane.",
   },
   marquee: [
     "AI transformation",
@@ -323,7 +321,6 @@ const zh: SiteContent = {
     headline: "让 AI 智能为组织创造实效。",
     sub: "查理科技控股是服务行业领导者的 AI 转型与产品集团。我们将行业知识与应用智能相结合——让技术适应业务，而不是让业务迁就技术。",
     meta: "新加坡 / 成立于 2026 / 行业专长 · 应用智能",
-    imageCaption: "浅色混凝土、石墨灰，与一面橙色墙。",
   },
   marquee: [
     "AI 转型",
