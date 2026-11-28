@@ -34,6 +34,45 @@
     overflow-x: hidden;
   }
 
+  /* ── Interactive gradient field: brand glows drifting under the page. ── */
+  .gradient-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(175deg, #ffffff 0%, #faf8f4 45%, #f5f5f5 100%);
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    will-change: transform;
+  }
+  .blob-orange {
+    width: 56vw; height: 56vw;
+    left: 52%; top: -18%;
+    background: radial-gradient(circle, rgba(197, 82, 44, 0.16), transparent 65%);
+    animation: drift-a 26s ease-in-out infinite alternate;
+  }
+  .blob-brass {
+    width: 48vw; height: 48vw;
+    left: -14%; top: 42%;
+    background: radial-gradient(circle, rgba(169, 139, 93, 0.14), transparent 65%);
+    animation: drift-b 32s ease-in-out infinite alternate;
+  }
+  .blob-graphite {
+    width: 44vw; height: 44vw;
+    left: 60%; top: 62%;
+    background: radial-gradient(circle, rgba(32, 33, 36, 0.07), transparent 65%);
+    animation: drift-c 38s ease-in-out infinite alternate;
+  }
+  @keyframes drift-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(-10vw, 8vh) scale(1.15); } }
+  @keyframes drift-b { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(9vw, -7vh) scale(0.95); } }
+  @keyframes drift-c { from { transform: translate(0, 0) scale(1); } to { transform: translate(-7vw, -9vh) scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) {
+    .blob { animation: none; }
+  }
+
   /* Chinese: swap body/display to Noto Sans SC while keeping the system's weights. */
   html[lang="zh-Hans"] body {
     font-family: "Noto Sans SC", "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -72,6 +111,45 @@
   .reveal.in {
     opacity: 1;
     transform: none;
+  }
+
+  /* Tagline: words rise one by one; second sentence carries a slow orange sweep. */
+  .tag-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.55em);
+    filter: blur(6px);
+    animation: word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--wd, 0s);
+  }
+  @keyframes word-in {
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+  .tag-sweep {
+    background: linear-gradient(100deg, #202124 0%, #202124 38%, #c5522c 50%, #202124 62%, #202124 100%);
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: sweep 7s linear 1.8s infinite;
+  }
+  @keyframes sweep {
+    from { background-position: 130% 0; }
+    to { background-position: -130% 0; }
+  }
+  /* A word that both rises and shimmers needs both animations composed. */
+  .tag-word.tag-sweep {
+    animation-name: word-in, sweep;
+    animation-duration: 0.7s, 7s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1), linear;
+    animation-delay: var(--wd, 0s), 1.8s;
+    animation-iteration-count: 1, infinite;
+    animation-fill-mode: forwards, none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tag-word { animation-duration: 0.001s; }
+    .tag-sweep { animation: none; -webkit-text-fill-color: #202124; color: #202124; }
   }
 
   /* Load-in rise for the hero, staggered via --d. */

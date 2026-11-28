@@ -63,6 +63,80 @@ function useParallax(strength = 0.06) {
   return ref;
 }
 
+/** Interactive gradient field — brand glows that drift and lean toward the pointer. */
+function GradientField() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(hover: none)").matches) return;
+    const blobs = [...el.querySelectorAll<HTMLElement>(".blob-wrap")];
+    const factors = [0.05, -0.035, 0.025];
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, running = true;
+    const onMove = (e: MouseEvent) => {
+      tx = e.clientX / window.innerWidth - 0.5;
+      ty = e.clientY / window.innerHeight - 0.5;
+    };
+    const tick = () => {
+      if (!running) return;
+      cx += (tx - cx) * 0.04;
+      cy += (ty - cy) * 0.04;
+      blobs.forEach((b, i) => {
+        const f = factors[i] ?? 0.03;
+        b.style.transform = `translate(${cx * f * window.innerWidth}px, ${cy * f * window.innerHeight}px)`;
+      });
+      raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    raf = requestAnimationFrame(tick);
+    return () => {
+      running = false;
+      window.removeEventListener("mousemove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+  return (
+    <div ref={ref} className="gradient-field" aria-hidden="true">
+      <div className="blob-wrap absolute inset-0"><div className="blob blob-orange" /></div>
+      <div className="blob-wrap absolute inset-0"><div className="blob blob-brass" /></div>
+      <div className="blob-wrap absolute inset-0"><div className="blob blob-graphite" /></div>
+    </div>
+  );
+}
+
+/** Animated tagline: words rise in sequence; the closing sentence carries the sweep. */
+function Tagline({ text }: { text: string }) {
+  const zh = /[\u4e00-\u9fff]/.test(text);
+  const parts = zh ? text.split(/(?<=。)/) : text.split(/(?<=\.)\s+/);
+  let n = 0;
+  return (
+    <>
+      {parts.map((sentence, si) => {
+        const tokens = zh ? [...sentence] : sentence.split(" ");
+        const last = si === parts.length - 1 && parts.length > 1;
+        return (
+          <span key={si} className="block">
+            {tokens.map((t, ti) => {
+              const d = 0.25 + n++ * (zh ? 0.07 : 0.11);
+              return (
+                <span
+                  key={ti}
+                  className={`tag-word ${last ? "tag-sweep" : ""}`}
+                  style={{ "--wd": `${d}s` } as React.CSSProperties}
+                >
+                  {t}
+                  {!zh && ti < tokens.length - 1 ? "\u00A0" : ""}
+                </span>
+              );
+            })}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
 /** The lockup: Inter Tight 700 wordmark over DM Mono descriptor (section 03). */
 function Wordmark({ onNight = false }: { onNight?: boolean }) {
   const { brand } = useContent();
@@ -152,10 +226,9 @@ function Hero() {
             </div>
           </div>
           <h1
-            className="rise mt-10 max-w-[16ch] font-display text-[clamp(2.4rem,5.8vw,5rem)] font-bold leading-[1.04] tracking-display"
-            style={{ "--d": "0.18s" } as React.CSSProperties}
+            className="mt-10 max-w-[17ch] font-display text-[clamp(2.4rem,5.8vw,5rem)] font-bold leading-[1.08] tracking-display"
           >
-            {c.hero.headline}
+            <Tagline text={c.hero.headline} />
           </h1>
           <p
             className="rise mt-10 max-w-reading text-[17px] leading-[1.55] text-graphite/85"
@@ -177,8 +250,8 @@ function Hero() {
         >
           <div ref={imgRef} className="photo aspect-[3/4] w-full md:aspect-auto md:h-full md:min-h-[520px]">
             <img
-              src="/img/arch-hero.jpg"
-              alt="Pale concrete architecture with a graphite canopy and a single burnt-orange plane"
+              src="/img/mono-hero.jpg"
+              alt="A black architectural monolith against a pale panel wall"
               loading="eager"
             />
           </div>
@@ -194,7 +267,7 @@ function Statement({ index }: { index: number }) {
   const s = c.statements[index];
   if (!s) return null;
   return (
-    <section className="border-y hairline bg-wash">
+    <section className="border-y hairline bg-wash/70 backdrop-blur-[2px]">
       <div className="mx-auto max-w-page px-6 py-24 md:px-10 md:py-32">
         <Reveal>
           <p className="max-w-[24ch] font-display text-[clamp(1.9rem,4.6vw,3.8rem)] font-bold leading-[1.1] tracking-display">
@@ -221,7 +294,7 @@ function Marquee() {
     </div>
   );
   return (
-    <div className="overflow-hidden border-y hairline bg-white">
+    <div className="overflow-hidden border-y hairline bg-white/60 backdrop-blur-[2px]">
       <div className="marquee-track">{[row("a"), row("b")]}</div>
     </div>
   );
@@ -260,7 +333,7 @@ function What() {
       </Reveal>
 
       <Reveal>
-        <div className="mt-16 bg-wash p-8 md:p-12">
+        <div className="mt-16 bg-wash/80 p-8 md:p-12">
           <span className="label text-orangetext">{c.what.modelsLabel}</span>
           <h3 className="mt-5 font-display text-[clamp(1.5rem,2.6vw,2.1rem)] font-bold tracking-display">
             {c.what.modelsHeading}
@@ -443,8 +516,8 @@ function Work() {
       <Reveal className="mt-20">
         <div ref={bandRef} className="photo h-[280px] w-full md:h-[420px]">
           <img
-            src="/img/arch-band.jpg"
-            alt="Graphite panels and a burnt-orange volume in pale concrete architecture"
+            src="/img/mono-band.jpg"
+            alt="Warm light pooling along a row of dark architectural columns"
             loading="lazy"
           />
         </div>
@@ -598,6 +671,7 @@ function Page() {
       >
         Skip to content
       </a>
+      <GradientField />
       <Nav />
       {isTeam ? <TeamPage /> : <HomePage />}
       <Footer />
