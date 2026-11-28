@@ -214,11 +214,10 @@ function SectionLabel({ text, id }: { text: string; id?: string }) {
 
 function Hero() {
   const c = useContent();
-  const imgRef = useParallax(0.05);
   return (
     <section className="relative">
-      <div className="mx-auto grid max-w-page gap-12 px-6 pb-20 pt-32 md:grid-cols-12 md:px-10 md:pb-24 md:pt-40">
-        <div className="md:col-span-7">
+      <div className="mx-auto max-w-page px-6 pb-20 pt-32 md:px-10 md:pb-24 md:pt-44">
+        <div>
           <div className="rise" style={{ "--d": "0.05s" } as React.CSSProperties}>
             <div className="flex items-center gap-4">
               <span className="label text-orangetext">{c.hero.label}</span>
@@ -242,19 +241,6 @@ function Hero() {
           >
             {c.hero.meta}
           </p>
-        </div>
-
-        <div
-          className="rise md:col-span-5"
-          style={{ "--d": "0.3s" } as React.CSSProperties}
-        >
-          <div ref={imgRef} className="photo aspect-[3/4] w-full md:aspect-auto md:h-full md:min-h-[520px]">
-            <img
-              src="/img/nature/leaf.jpg"
-              alt="Fern leaf in close-up, black and white"
-              loading="eager"
-            />
-          </div>
         </div>
       </div>
     </section>
